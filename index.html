@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riamo Études – Quiz de révision, modèles de CV et lettres gratuits</title>
+<meta name="description" content="Quiz et flashcards de révision, générateur de CV et de lettre de motivation avec copie en 1 clic et impression. Gratuit, sans compte, sauvegarde automatique.">
+<link rel="canonical" href="https://riamoetudes.pages.dev/">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Riamo Études – Révisions, CV et lettres">
+<meta property="og:description" content="Outil gratuit sans compte : quiz, flashcards, CV et lettre de motivation.">
+<meta property="og:url" content="https://riamoetudes.pages.dev/">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"Riamo Études","url":"https://riamoetudes.pages.dev/","email":"riamoetudes@gmail.com","sameAs":["https://www.youtube.com/@Riamoetudes","https://www.instagram.com/riamoetudes?gwpx=MTFmdGxqc2hkam40ag==","https://www.facebook.com/share/1HXqkdkBPM/","https://www.tiktok.com/@riamo.etudes","https://www.snapchat.com/add/riamoetudes?share_id=y318Z3ZjdDE&locale=fr-FR"]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Comment réviser efficacement avec un quiz ?","acceptedAnswer":{"@type":"Answer","text":"Répondez sans regarder vos notes (rappel actif), corrigez-vous immédiatement, puis recommencez à intervalles croissants : le lendemain, 3 jours plus tard, une semaine plus tard."}},
+{"@type":"Question","name":"Quelle longueur pour un CV d'étudiant ?","acceptedAnswer":{"@type":"Answer","text":"Une page suffit pour un CV d'étudiant ou de jeune diplômé. Placez en premier ce qui correspond le plus au poste visé et exportez-le en PDF."}},
+{"@type":"Question","name":"Comment structurer une lettre de motivation ?","acceptedAnswer":{"@type":"Answer","text":"Trois blocs : pourquoi cette entreprise, ce que vous apportez avec un exemple concret, puis une conclusion qui propose un entretien. Personnalisez-la à chaque candidature."}},
+{"@type":"Question","name":"Mes données sont-elles envoyées sur un serveur ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le CV, la lettre et vos scores sont enregistrés uniquement dans le stockage local (localStorage) de votre navigateur. Aucun compte n'est nécessaire."}},
+{"@type":"Question","name":"Comment enregistrer mon document en PDF ?","acceptedAnswer":{"@type":"Answer","text":"Cliquez sur Imprimer / PDF puis choisissez Enregistrer au format PDF comme imprimante dans la fenêtre d'impression de votre navigateur."}}
+]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#outil">Aller à l'outil</a>
+<header class="top">
+  <a class="brand" href="/">📚 Riamo Études</a>
+  <nav aria-label="Navigation principale">
+    <a href="#fiche">Fiche</a><a href="#tableau">Tableau</a><a href="#pack">Pack</a><a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main>
+<section id="outil" class="card" aria-labelledby="h1">
+  <h1 id="h1">Quiz de révision, CV et lettre de motivation : gratuit, sans compte</h1>
+  <p class="muted">Vos données restent dans votre navigateur. <span id="saved" aria-live="polite">Sauvegarde automatique activée.</span></p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="quiz" aria-selected="true">Quiz</button>
+    <button class="tab" role="tab" data-tab="cards" aria-selected="false">Flashcards</button>
+    <button class="tab" role="tab" data-tab="cv" aria-selected="false">CV / Lettre</button>
+  </div>
+
+  <div class="panel" id="p-quiz"><div id="quiz"></div></div>
+
+  <div class="panel" id="p-cards" hidden>
+    <button id="cardface" class="flash" aria-label="Retourner la carte"></button>
+    <p class="muted center" id="cardcount"></p>
+    <div class="row center">
+      <button class="btn alt" id="cprev">← Précédente</button>
+      <button class="btn alt" id="cshuf">Mélanger</button>
+      <button class="btn" id="cnext">Suivante →</button>
+    </div>
+  </div>
+
+  <div class="panel" id="p-cv" hidden>
+    <div class="cols">
+      <div class="formcol">
+        <label>Document
+          <select id="f-type"><option value="cv">CV</option><option value="lettre">Lettre de motivation</option></select></label>
+        <label>Modèle
+          <select id="f-tpl"><option value="classique">Classique</option><option value="moderne">Moderne</option><option value="sobre">Sobre</option></select></label>
+        <label>Nom complet<input id="f-name" autocomplete="name"></label>
+        <label>Titre / poste visé<input id="f-title"></label>
+        <label>E-mail<input id="f-email" type="email" autocomplete="email"></label>
+        <label>Téléphone<input id="f-phone" type="tel" autocomplete="tel"></label>
+        <label>Ville<input id="f-city"></label>
+        <label><span class="only-cv">Profil (2 lignes)</span><span class="only-lettre">Motivation (3 à 4 lignes)</span><textarea id="f-summary" rows="4"></textarea></label>
+        <label class="only-cv">Expériences (1 par ligne)<textarea id="f-exp" rows="4"></textarea></label>
+        <label class="only-cv">Formation (1 par ligne)<textarea id="f-edu" rows="3"></textarea></label>
+        <label>Compétences (1 par ligne)<textarea id="f-skills" rows="3"></textarea></label>
+        <label class="only-cv">Langues (1 par ligne)<textarea id="f-langs" rows="2"></textarea></label>
+        <label class="only-lettre">Entreprise<input id="f-company"></label>
+        <label class="only-lettre">Destinataire<input id="f-recipient"></label>
+        <label class="only-lettre">Poste<input id="f-job"></label>
+        <div class="row">
+          <button class="btn" id="copy">📋 Copier</button>
+          <button class="btn" id="print">🖨️ Imprimer / PDF</button>
+          <button class="btn alt" id="reset">Effacer</button>
+        </div>
+        <p class="muted" id="copied" aria-live="polite"></p>
+      </div>
+      <div class="previewcol"><div id="preview" class="doc t-classique"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="fiche" class="card">
+  <h2>Fiche synthèse : réussir ses révisions et ses candidatures</h2>
+  <ul>
+    <li><strong>Rappel actif :</strong> testez-vous plutôt que de relire.</li>
+    <li><strong>Répétition espacée :</strong> J+1, J+3, J+7, J+21.</li>
+    <li><strong>Sessions courtes :</strong> 25 min de travail, 5 min de pause (méthode Pomodoro).</li>
+    <li><strong>CV :</strong> une page, mots-clés de l'offre, export PDF.</li>
+    <li><strong>Lettre :</strong> personnalisée, concrète, 3 blocs, moins d'une page.</li>
+  </ul>
+</section>
+
+<section id="tableau" class="card">
+  <h2>Tableau récapitulatif</h2>
+  <div class="scroll">
+  <table>
+    <caption class="sr">Méthodes de révision et documents de candidature</caption>
+    <thead><tr><th>Sujet</th><th>Principe</th><th>Quand l'utiliser</th><th>Durée conseillée</th></tr></thead>
+    <tbody>
+      <tr><td>Quiz</td><td>Rappel actif</td><td>Après chaque chapitre</td><td>10 à 15 min</td></tr>
+      <tr><td>Flashcards</td><td>Répétition espacée</td><td>Définitions, formules, dates</td><td>10 min par jour</td></tr>
+      <tr><td>Pomodoro</td><td>Focus par blocs</td><td>Séances longues</td><td>25 + 5 min</td></tr>
+      <tr><td>CV</td><td>Synthèse ciblée</td><td>Stage, job, alternance</td><td>1 page</td></tr>
+      <tr><td>Lettre</td><td>Motivation personnalisée</td><td>Candidature ciblée</td><td>Moins d'1 page</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="pack" class="card">
+  <h2>Pack Riamo Études (PDF + Notion)</h2>
+  <p>Fiches de révision, 10 modèles de CV et lettres, planning de révision Notion. Pack payant, accès après achat.</p>
+  <a class="btn" href="mailto:riamoetudes@gmail.com?subject=Commande%20Pack%20Riamo%20%C3%89tudes">Commander le pack</a>
+  <h3>Newsletter</h3>
+  <form id="news" action="https://formspree.io/f/VOTRE_ID" method="POST" class="row">
+    <label class="sr" for="n-mail">Votre e-mail</label>
+    <input id="n-mail" name="email" type="email" placeholder="votre@email.fr" required>
+    <button class="btn" type="submit">Je m'abonne</button>
+  </form>
+  <p class="muted">En vous abonnant, vous acceptez de recevoir nos conseils. Désabonnement possible à tout moment. Voir la <a href="legal.html#confidentialite">politique de confidentialité</a>.</p>
+  <h3>Outils recommandés</h3>
+  <p class="notice">Publicité / affiliation : certains liens ci-dessous peuvent nous rapporter une commission, sans surcoût pour vous.</p>
+  <ul>
+    <li><a href="https://www.notion.so" rel="sponsored noopener" target="_blank">Notion</a> : organiser ses cours et son planning.</li>
+    <li><a href="https://www.canva.com" rel="sponsored noopener" target="_blank">Canva</a> : mettre en page un CV visuel.</li>
+    <li><a href="https://quizlet.com" rel="sponsored noopener" target="_blank">Quizlet</a> : flashcards partagées.</li>
+  </ul>
+</section>
+
+<section id="faq" class="card">
+  <h2>FAQ</h2>
+  <details open><summary>Comment réviser efficacement avec un quiz ?</summary><p>Répondez sans regarder vos notes (rappel actif), corrigez-vous immédiatement, puis recommencez à intervalles croissants : le lendemain, 3 jours plus tard, une semaine plus tard.</p></details>
+  <details open><summary>Quelle longueur pour un CV d'étudiant ?</summary><p>Une page suffit pour un CV d'étudiant ou de jeune diplômé. Placez en premier ce qui correspond le plus au poste visé et exportez-le en PDF.</p></details>
+  <details open><summary>Comment structurer une lettre de motivation ?</summary><p>Trois blocs : pourquoi cette entreprise, ce que vous apportez avec un exemple concret, puis une conclusion qui propose un entretien. Personnalisez-la à chaque candidature.</p></details>
+  <details open><summary>Mes données sont-elles envoyées sur un serveur ?</summary><p>Non. Le CV, la lettre et vos scores sont enregistrés uniquement dans le stockage local (localStorage) de votre navigateur. Aucun compte n'est nécessaire.</p></details>
+  <details open><summary>Comment enregistrer mon document en PDF ?</summary><p>Cliquez sur Imprimer / PDF puis choisissez Enregistrer au format PDF comme imprimante dans la fenêtre d'impression de votre navigateur.</p></details>
+</section>
+</main>
+
+<footer class="foot">
+  <p><strong>Riamo Études</strong> · <a href="mailto:riamoetudes@gmail.com">riamoetudes@gmail.com</a></p>
+  <p class="social">
+    <a href="https://www.youtube.com/@Riamoetudes" rel="noopener" target="_blank">YouTube</a>
+    <a href="https://www.instagram.com/riamoetudes?gwpx=MTFmdGxqc2hkam40ag==" rel="noopener" target="_blank">Instagram</a>
+    <a href="https://www.facebook.com/share/1HXqkdkBPM/" rel="noopener" target="_blank">Facebook</a>
+    <a href="https://www.tiktok.com/@riamo.etudes" rel="noopener" target="_blank">TikTok</a>
+    <a href="https://www.snapchat.com/add/riamoetudes?share_id=y318Z3ZjdDE&amp;locale=fr-FR" rel="noopener" target="_blank">Snapchat</a>
+  </p>
+  <p><a href="legal.html#confidentialite">Confidentialité et sécurité</a> · <a href="legal.html#apropos">À propos de nous</a> · <a href="legal.html#affiliation">Affiliation</a></p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
